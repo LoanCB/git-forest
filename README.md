@@ -10,6 +10,18 @@ Screenshots to come.
 
 - `git` available in your `PATH`. Git Forest runs the real git binary, so your SSH and credential configuration is used as-is.
 
+## Installation
+
+Download the installer for your platform from the [latest release](https://github.com/LoanCB/git-forest/releases/latest). The app then updates itself.
+
+The binaries are not code-signed with an OS certificate, so the first launch shows a warning. The app is safe to run:
+
+- **Windows (SmartScreen)**: "Windows protected your PC". Click "More info", then "Run anyway".
+- **macOS (Gatekeeper)**: "cannot be opened because the developer cannot be verified". Right-click the app, choose Open, then confirm. Or run `xattr -dr com.apple.quarantine "/Applications/Git Forest.app"`.
+- **Linux**: no warning. Make the AppImage executable (`chmod +x Git*.AppImage`) or install the `.deb` (`sudo apt install ./Git*.deb`).
+
+## Development requirements
+
 For development you also need Node 22, pnpm 10 (pinned through `packageManager`, enable it with `corepack enable`), a Rust toolchain, and the [Tauri system prerequisites](https://v2.tauri.app/start/prerequisites/).
 
 ## Development
@@ -54,13 +66,6 @@ Updater artifacts are signed with a Tauri signing key. **Pushing a `v*` tag fail
    - `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`: the password chosen at generation
 
 Never commit the private key.
-
-## Install warnings
-
-The binaries are not code-signed with an OS certificate, so the first launch shows a warning:
-
-- **macOS (Gatekeeper)**: "cannot be opened because the developer cannot be verified". Right-click the app, choose Open, then confirm. Or run `xattr -dr com.apple.quarantine "/Applications/Git Forest.app"`.
-- **Windows (SmartScreen)**: "Windows protected your PC". Click "More info", then "Run anyway".
 
 ## License
 
